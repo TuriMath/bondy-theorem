@@ -2,3 +2,4 @@
 import Theorems.Bondy.A
 import Theorems.Bondy.B
 import Theorems.Bondy.Equiv
+import Theorems.Bondy.Proof
