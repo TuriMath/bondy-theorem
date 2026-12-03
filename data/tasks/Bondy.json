@@ -1,0 +1,14 @@
+{
+  "slug": "Bondy",
+  "issue": "TuriMath/bondy-theorem#1",
+  "tier": 3,
+  "source": "J. A. Bondy, Induced subsets, JCTB 12 (1972); Wikipedia 'Bondy's theorem'",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["finrank_span_finset_le_card", "pi_eq_sum_univ", "finrank_top", "Module.finrank_fintype_fun_eq_card", "Finset.card_image_le", "Finset.card_erase_of_mem"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Linear-algebra proof over Q, not Bondy's graph argument: if no element can be deleted, every e_x lies in the span of the differences v_i - v_i0 (dimension <= n-1), but the e_x span Q^X (dimension n). First try compiled apart from one simp fix."
+}
