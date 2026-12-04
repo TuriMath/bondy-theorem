@@ -1,27 +1,22 @@
-# <Theorem name>
+# Bondy's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `X` be a finite set with `n` elements and `A_1, …, A_n` distinct subsets of `X`. Then there is a subset `S ⊆ X` with `n − 1` elements such that the sets `A_i ∩ S` are all distinct. In Lean the statement is for all `n`, with truncated subtraction; for `n = 0` it is trivially true, and for `n ≥ 1` it is exactly the source.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Bondy's theorem"; J. A. Bondy, "Induced subsets", *J. Combin. Theory Ser. B* 12 (1972), 201–202.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/Bondy/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+A linear-algebra argument over `ℚ`, not Bondy's graph argument. Represent each `A_i` by its indicator vector `v_i` in `ℚ^X`. Suppose no element of `X` can be deleted, so for every `x` two of the sets are distinct only at `x`. Then every standard basis vector `e_x` lies in the span of the differences `v_i − v_{i_0}`, which has dimension at most `n − 1`. But the `e_x` span `ℚ^X`, of dimension `n`, a contradiction. Hence some element can be deleted, giving `S = X \ {x}`.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `finrank_span_finset_le_card`, `pi_eq_sum_univ`, `finrank_top`, `Module.finrank_fintype_fun_eq_card`, `Finset.card_image_le`, `Finset.card_erase_of_mem`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
